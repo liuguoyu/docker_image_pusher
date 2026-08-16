@@ -6,7 +6,7 @@
 #--platform=linux/arm64 xiaoyaliu/alist
 # xxl-job
 #xuxueli/xxl-job-admin:2.5.0
-powerjob/powerjob-server:v5.1.1
+#powerjob/powerjob-server:v5.1.1
 #apache/hadoop:3.4
 #f1361db2.m.daocloud.io/sequenceiq/hadoop-docker:2.7.1
 #registry.docker-cn.com/sequenceiq/hadoop-docker:2.7.1
@@ -34,4 +34,4 @@ powerjob/powerjob-server:v5.1.1
 #prometheus
 #ollama/ollama:0.30.7
 #datart/datart:1.0.0-rc.3
-datart/datart:1.0.0-rc.1
+#datart/datart:1.0.0-rc.1
