@@ -35,3 +35,4 @@
 #ollama/ollama:0.30.7
 #datart/datart:1.0.0-rc.3
 #datart/datart:1.0.0-rc.1
+redis:5
