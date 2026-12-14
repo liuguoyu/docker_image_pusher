@@ -26,36 +26,42 @@ jobs:
         echo "=============================================================================="
 
     # 增加可用磁盘空间
-    # 方式一
-    # 释放runner磁盘空间
-    - name: Maximize build space
-      uses: easimon/maximize-build-space@master
-      with:
-        # 根分区保留2GB 避免系统磁盘被占满导致runner异常
-        root-reserve-mb: 2048
-        # 创建的swap(交换空间)大小
-        swap-size-mb: 128
-        remove-dotnet: 'true'
-        remove-haskell: 'true'
-        # 如果空间还是不够用，可以把以下开启，清理出更多空间
-        remove-android: 'true'
-        remove-codeql: 'true'
-        remove-docker-images: 'true'
-        # 将构建目录挂载到新的大容量挂载点
-        build-mount-path: '/var/lib/docker/'
-    # # 方式二 
-    # # 释放根分区空间，删除内容Android SDK、.NET、Haskell、CodeQL、工具缓存、大包、已有 Docker 镜像、swap
-    # # 缺点: Runner无法使用预存的镜像
-    # - name: Free disk space
-    #   uses: jlumbroso/free-disk-space@main
+    # # 方式一
+    # # 释放runner磁盘空间
+    # - name: Maximize build space
+    #   uses: easimon/maximize-build-space@master
     #   with:
-    #     tool-cache: true
-    #     android: true
-    #     dotnet: true
-    #     haskell: true
-    #     large-packages: true
-    #     docker-images: true
-    #     swap-storage: true
+    #     # 根分区保留2GB 避免系统磁盘被占满导致runner异常
+    #     root-reserve-mb: 2048
+    #     # 创建的swap(交换空间)大小
+    #     swap-size-mb: 128
+    #     remove-dotnet: 'true'
+    #     remove-haskell: 'true'
+    #     # 如果空间还是不够用，可以把以下开启，清理出更多空间
+    #     remove-android: 'true'
+    #     remove-codeql: 'true'
+    #     remove-docker-images: 'true'
+    #     # 将构建目录挂载到新的大容量挂载点
+    #     build-mount-path: '/var/lib/docker/'
+    # 方式二 
+    # 释放根分区空间，删除内容Android SDK、.NET、Haskell、CodeQL、工具缓存、大包、已有 Docker 镜像、swap
+    # 缺点: Runner无法使用预存的镜像
+    - name: Free disk space
+      uses: jlumbroso/free-disk-space@main
+      with:
+        # Runner预装的多种语言工具缓存（Node、Python、Ruby、Go 等）
+        tool-cache: true
+        android: true
+        # .NET 运行时和 SDK
+        dotnet: true
+        # GHC 和 Cabal 工具链
+        haskell: true
+        # 删除一组体积较大的 apt 包，典型包括 chromium-browser、firefox、libmono*、azure-cli 等
+        large-packages: true
+        # 执行 docker image prune -a -f 和 docker system prune -a -f，清理 Runner 预拉取的 Docker 镜像和构建缓存
+        docker-images: true
+        # 删除 Swap 文件（/mnt/swapfile 或类似路径）并关闭 swap
+        swap-storage: true
 
     - name: Restart docker
       run: sudo service docker restart
