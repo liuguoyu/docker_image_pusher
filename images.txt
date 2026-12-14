@@ -39,5 +39,5 @@
 #mysql:5.7
 #hanchuanchuan/goinception
 #hhyo/archery:v1.14.0
-#quay.io/minio/minio
-minio/minio
+quay.io/minio/minio
+#minio/minio
