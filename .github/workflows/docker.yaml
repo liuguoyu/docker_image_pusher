@@ -26,28 +26,33 @@ jobs:
         echo "=============================================================================="
 
     # 增加可用磁盘空间
-    # - name: Maximize build space
-    #   uses: easimon/maximize-build-space@master
-    #   with:
-
-    #     root-reserve-mb: 2048
-    #     swap-size-mb: 128
-    #     remove-dotnet: 'true'
-    #     remove-haskell: 'true'
-    #     # 如果空间还是不够用，可以把以下开启，清理出更多空间
-    #     # remove-android: 'true'
-    #     # remove-codeql: 'true'
-    #     build-mount-path: '/var/lib/docker/'
-    - name: Free disk space
-      uses: jlumbroso/free-disk-space@main
+    # 方式一
+    - name: Maximize build space
+      uses: easimon/maximize-build-space@master
       with:
-        tool-cache: true
-        android: true
-        dotnet: true
-        haskell: true
-        large-packages: true
-        docker-images: true
-        swap-storage: true
+
+        root-reserve-mb: 2048
+        swap-size-mb: 128
+        remove-dotnet: 'true'
+        remove-haskell: 'true'
+        # 如果空间还是不够用，可以把以下开启，清理出更多空间
+        remove-android: 'true'
+        remove-codeql: 'true'
+        remove-docker-images: 'true'
+        build-mount-path: '/var/lib/docker/'
+    # # 方式二 
+    # # 释放根分区空间，删除内容Android SDK、.NET、Haskell、CodeQL、工具缓存、大包、已有 Docker 镜像、swap
+    # # 缺点: Runner无法使用预存的镜像
+    # - name: Free disk space
+    #   uses: jlumbroso/free-disk-space@main
+    #   with:
+    #     tool-cache: true
+    #     android: true
+    #     dotnet: true
+    #     haskell: true
+    #     large-packages: true
+    #     docker-images: true
+    #     swap-storage: true
 
     - name: Restart docker
       run: sudo service docker restart
